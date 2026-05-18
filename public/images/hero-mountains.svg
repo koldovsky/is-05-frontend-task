@@ -1,0 +1,26 @@
+<svg width="1920" height="1280" viewBox="0 0 1920 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="960" y1="0" x2="960" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8E8EE"/>
+      <stop offset="0.45" stop-color="#7EA7B3"/>
+      <stop offset="1" stop-color="#103241"/>
+    </linearGradient>
+    <linearGradient id="mountA" x1="380" y1="500" x2="380" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DB0B3"/>
+      <stop offset="1" stop-color="#194452"/>
+    </linearGradient>
+    <linearGradient id="mountB" x1="1100" y1="420" x2="1100" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86A39E"/>
+      <stop offset="1" stop-color="#123848"/>
+    </linearGradient>
+    <linearGradient id="mountC" x1="1560" y1="560" x2="1560" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B958D"/>
+      <stop offset="1" stop-color="#0D2E3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1280" fill="url(#sky)"/>
+  <path d="M0 760L280 560L560 740L770 590L980 760L1240 520L1510 740L1750 610L1920 720V1280H0V760Z" fill="url(#mountA)"/>
+  <path d="M0 890L290 760L550 870L850 690L1110 870L1380 700L1670 830L1920 760V1280H0V890Z" fill="url(#mountB)" fill-opacity="0.94"/>
+  <path d="M0 1010L210 920L430 990L640 880L860 1020L1110 900L1320 1040L1540 920L1770 1040L1920 980V1280H0V1010Z" fill="url(#mountC)" fill-opacity="0.95"/>
+  <ellipse cx="1450" cy="220" rx="190" ry="110" fill="#F5FBFF" fill-opacity="0.42"/>
+</svg>

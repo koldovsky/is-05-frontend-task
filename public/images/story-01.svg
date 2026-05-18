@@ -1,0 +1,19 @@
+<svg width="960" height="1360" viewBox="0 0 960 1360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="480" y1="0" x2="480" y2="1360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCECEF"/>
+      <stop offset="0.4" stop-color="#87A9B0"/>
+      <stop offset="1" stop-color="#21495A"/>
+    </linearGradient>
+    <linearGradient id="mount1" x1="480" y1="480" x2="480" y2="1360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BA59E"/>
+      <stop offset="1" stop-color="#153847"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="1360" fill="url(#bg1)"/>
+  <path d="M0 900L180 760L310 810L490 650L650 760L770 690L960 850V1360H0V900Z" fill="url(#mount1)"/>
+  <path d="M0 1030L190 900L360 980L510 860L690 980L840 900L960 980V1360H0V1030Z" fill="#123445" fill-opacity="0.78"/>
+  <circle cx="680" cy="280" r="90" fill="#F7FAFC" fill-opacity="0.4"/>
+  <rect x="468" y="470" width="22" height="120" rx="11" fill="#0B1D26"/>
+  <path d="M430 560L480 510L530 560H430Z" fill="#0B1D26"/>
+</svg>
