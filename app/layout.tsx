@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "is-05-frontend-task — AI Frontend Workflow 2026",
+  title: "MNTN | Hiking Landing Page",
   description:
-    "Day 5 homework starter — build a Figma-driven Next.js landing page using the AI-frontend workflow.",
+    "A cinematic hiking and outdoor storytelling landing page inspired by the MNTN design.",
 };
 
 export default function RootLayout({
