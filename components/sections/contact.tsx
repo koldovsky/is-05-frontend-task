@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { ContactForm } from "@/components/sections/contact-form";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
@@ -33,7 +34,7 @@ export function Contact() {
 
         <div className="mt-16 grid gap-12 xl:grid-cols-[minmax(0,28rem)_1fr] xl:items-start">
           <Card variant="form" className="order-2 w-full px-6 py-8 sm:px-brand-form-x sm:py-brand-form-y xl:order-1">
-            <form className="flex flex-col gap-7" action="#contact">
+            <ContactForm>
               <h3 className="text-center font-brand-display text-brand-h3 text-brand-ink">
                 Contact Us
               </h3>
@@ -66,7 +67,7 @@ export function Contact() {
               <Button type="submit" className="w-fit">
                 Send
               </Button>
-            </form>
+            </ContactForm>
           </Card>
 
           <div className="order-1 flex min-w-0 flex-col gap-10 xl:order-2">

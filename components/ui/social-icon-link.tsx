@@ -34,6 +34,16 @@ const toneClasses: Record<SocialIconTone, string> = {
   dark: "text-brand-ink-inverse hover:text-brand-primary",
 };
 
+function mergeRel(rel: string | undefined, requiredTokens: string[]) {
+  const tokens = new Set(rel?.split(/\s+/).filter(Boolean) ?? []);
+
+  for (const token of requiredTokens) {
+    tokens.add(token);
+  }
+
+  return Array.from(tokens).join(" ");
+}
+
 export function SocialIconLink({
   className,
   kind,
@@ -43,6 +53,8 @@ export function SocialIconLink({
   ...props
 }: SocialIconLinkProps) {
   const Icon = icons[kind];
+  const safeRel =
+    target === "_blank" ? mergeRel(rel, ["noopener", "noreferrer"]) : rel;
 
   return (
     <a
@@ -52,7 +64,7 @@ export function SocialIconLink({
         toneClasses[tone],
         className,
       )}
-      rel={rel}
+      rel={safeRel}
       target={target}
       {...props}
     >

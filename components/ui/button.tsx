@@ -13,6 +13,16 @@ const variantClasses: Record<ButtonVariant, string> = {
   inverse: "bg-brand-surface text-brand-primary hover:bg-brand-surface/90",
 };
 
+function mergeRel(rel: string | undefined, requiredTokens: string[]) {
+  const tokens = new Set(rel?.split(/\s+/).filter(Boolean) ?? []);
+
+  for (const token of requiredTokens) {
+    tokens.add(token);
+  }
+
+  return Array.from(tokens).join(" ");
+}
+
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   isLoading?: boolean;
@@ -49,15 +59,24 @@ export type ButtonLinkProps = Omit<
 export function ButtonLink({
   className,
   href,
+  rel,
   variant = "primary",
   ...props
 }: ButtonLinkProps) {
   const classes = cn(baseButtonClasses, variantClasses[variant], className);
-  const isInternalHref = href.startsWith("/");
+  const isInternalHref =
+    href.startsWith("#") || (href.startsWith("/") && !href.startsWith("//"));
 
   if (isInternalHref) {
-    return <Link className={classes} href={href} {...props} />;
+    return <Link className={classes} href={href} rel={rel} {...props} />;
   }
 
-  return <a className={classes} href={href} {...props} />;
+  return (
+    <a
+      className={classes}
+      href={href}
+      rel={mergeRel(rel, ["noopener", "noreferrer"])}
+      {...props}
+    />
+  );
 }

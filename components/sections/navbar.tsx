@@ -19,7 +19,7 @@ export function Navbar() {
 
         <Logo tone="dark" className="shrink-0" />
 
-        <div
+        <nav
           className="hidden items-center gap-4 xl:flex"
           aria-label="Social links"
         >
@@ -31,7 +31,7 @@ export function Navbar() {
               tone="dark"
             />
           ))}
-        </div>
+        </nav>
 
         <MobileNavSheet navItems={navItems} socialLinks={socialLinks} />
       </Container>

@@ -128,7 +128,7 @@ export function MobileNavSheet({
               </ul>
             </nav>
 
-            <div className="mt-auto flex gap-4" aria-label="Social links">
+            <nav className="mt-auto flex gap-4" aria-label="Social links">
               {socialLinks.map((link) => (
                 <SocialIconLink
                   key={link.kind}
@@ -136,7 +136,7 @@ export function MobileNavSheet({
                   kind={link.kind}
                 />
               ))}
-            </div>
+            </nav>
           </div>
         </>
       ) : null}

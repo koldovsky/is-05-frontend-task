@@ -78,7 +78,7 @@ export const pricingPlans: PricingPlan[] = [
 ];
 
 export const contactInfo = {
-  address: "6386 Spring St undefined Anchorage, Georgia 12473 United States",
+  address: "6386 Spring St Anchorage, Georgia 12473 United States",
   phone: "(843) 555-0130",
   email: "willie.jennings@example.com",
 };
