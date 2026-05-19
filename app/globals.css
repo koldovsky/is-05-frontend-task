@@ -1,34 +1,78 @@
 @import "tailwindcss";
 
-/*
- * Design tokens — keep this file in sync with docs/DESIGN.md.
- *
- * 1. Define raw tokens on :root as CSS variables.
- * 2. Bridge them into Tailwind v4 via @theme inline so the agent can use
- *    `bg-<token>`, `rounded-<token>`, `text-<token>` etc.
- *
- * The starter ships with neutral defaults — replace them with the tokens
- * extracted from your Figma file before implementing sections.
- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  /* Replace these with your own tokens from docs/DESIGN.md */
-  --color-brand-primary: #0000ff;
-  --color-brand-text: #111111;
-  --color-brand-muted: #444444;
-  --color-brand-inverse: #ffffff;
+  --color-brand-primary: #2091f9;
+  --color-brand-ink: #252b42;
+  --color-brand-ink-muted: #374754;
+  --color-brand-ink-inverse: #ffffff;
+  --color-brand-ink-form: #18171d;
   --color-brand-surface: #ffffff;
-  --color-brand-surface-dark: #0a0a0a;
-  --color-brand-border: #e5e5e5;
+  --color-brand-surface-dark: #252b42;
+  --color-brand-surface-muted: #f5f5f5;
+  --color-brand-surface-input-alt: #f4f4f4;
+  --color-brand-border: #e8e8e8;
+  --color-brand-border-card: #dedede;
+  --color-brand-border-form: #dddddd;
 
-  --radius-brand-button: 12px;
-  --radius-brand-input: 12px;
-  --radius-brand-card: 16px;
+  --background: var(--color-brand-surface);
+  --foreground: var(--color-brand-ink);
 
-  --space-brand-control-x: 24px;
-  --space-brand-control-y: 12px;
+  --radius-brand-button: 35px;
+  --radius-brand-input: 39px;
+  --radius-brand-card: 10px;
+  --radius-brand-form-card: 20px;
+  --radius-brand-media: 22px;
+
+  --spacing-brand-control-x: 38px;
+  --spacing-brand-control-y: 16px;
+  --spacing-brand-section-y: 120px;
+  --spacing-brand-card: 40px;
+  --spacing-brand-form-x: 50px;
+  --spacing-brand-form-y: 52px;
+
+  --shadow-brand-card: 0 13px 19px rgb(0 0 0 / 0.07);
+
+  --font-brand-display: "Graphik", var(--font-geist-sans), Arial, Helvetica,
+    sans-serif;
+  --font-brand-ui: var(--font-roboto), var(--font-geist-sans), Arial, Helvetica,
+    sans-serif;
+
+  --text-brand-h1: 74px;
+  --text-brand-h1--line-height: 84px;
+  --text-brand-h1--letter-spacing: 0.2px;
+  --text-brand-h1--font-weight: 700;
+  --text-brand-h2: 48px;
+  --text-brand-h2--line-height: 55px;
+  --text-brand-h2--letter-spacing: 0.2px;
+  --text-brand-h2--font-weight: 400;
+  --text-brand-h3: 20px;
+  --text-brand-h3--line-height: 28px;
+  --text-brand-h3--letter-spacing: 0.1px;
+  --text-brand-h3--font-weight: 700;
+  --text-brand-h4: 28px;
+  --text-brand-h4--line-height: 40px;
+  --text-brand-h4--letter-spacing: 0.2px;
+  --text-brand-h4--font-weight: 400;
+  --text-brand-body: 18px;
+  --text-brand-body--line-height: 25px;
+  --text-brand-body--letter-spacing: 0.2px;
+  --text-brand-body--font-weight: 400;
+  --text-brand-small: 16px;
+  --text-brand-small--line-height: 23px;
+  --text-brand-small--letter-spacing: 0.1px;
+  --text-brand-small--font-weight: 400;
+  --text-brand-link: 15px;
+  --text-brand-link--line-height: 27px;
+  --text-brand-link--letter-spacing: 0.2px;
+  --text-brand-link--font-weight: 400;
+  --text-brand-input: 15px;
+  --text-brand-input--line-height: 16px;
+  --text-brand-input--letter-spacing: 0.1px;
+  --text-brand-input--font-weight: 400;
+  --text-brand-button: 20px;
+  --text-brand-button--line-height: 20px;
+  --text-brand-button--letter-spacing: 0.2px;
+  --text-brand-button--font-weight: 400;
 }
 
 @theme inline {
@@ -36,33 +80,79 @@
   --color-foreground: var(--foreground);
 
   --color-brand-primary: var(--color-brand-primary);
-  --color-brand-text: var(--color-brand-text);
-  --color-brand-muted: var(--color-brand-muted);
-  --color-brand-inverse: var(--color-brand-inverse);
+  --color-brand-ink: var(--color-brand-ink);
+  --color-brand-ink-muted: var(--color-brand-ink-muted);
+  --color-brand-ink-inverse: var(--color-brand-ink-inverse);
+  --color-brand-ink-form: var(--color-brand-ink-form);
   --color-brand-surface: var(--color-brand-surface);
   --color-brand-surface-dark: var(--color-brand-surface-dark);
+  --color-brand-surface-muted: var(--color-brand-surface-muted);
+  --color-brand-surface-input-alt: var(--color-brand-surface-input-alt);
   --color-brand-border: var(--color-brand-border);
+  --color-brand-border-card: var(--color-brand-border-card);
+  --color-brand-border-form: var(--color-brand-border-form);
 
   --radius-brand-button: var(--radius-brand-button);
   --radius-brand-input: var(--radius-brand-input);
   --radius-brand-card: var(--radius-brand-card);
+  --radius-brand-form-card: var(--radius-brand-form-card);
+  --radius-brand-media: var(--radius-brand-media);
 
-  --spacing-brand-control-x: var(--space-brand-control-x);
-  --spacing-brand-control-y: var(--space-brand-control-y);
+  --spacing-brand-control-x: var(--spacing-brand-control-x);
+  --spacing-brand-control-y: var(--spacing-brand-control-y);
+  --spacing-brand-section-y: var(--spacing-brand-section-y);
+  --spacing-brand-card: var(--spacing-brand-card);
+  --spacing-brand-form-x: var(--spacing-brand-form-x);
+  --spacing-brand-form-y: var(--spacing-brand-form-y);
+
+  --shadow-brand-card: var(--shadow-brand-card);
+
+  --font-brand-display: var(--font-brand-display);
+  --font-brand-ui: var(--font-brand-ui);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --text-brand-h1: var(--text-brand-h1);
+  --text-brand-h1--line-height: var(--text-brand-h1--line-height);
+  --text-brand-h1--letter-spacing: var(--text-brand-h1--letter-spacing);
+  --text-brand-h1--font-weight: var(--text-brand-h1--font-weight);
+  --text-brand-h2: var(--text-brand-h2);
+  --text-brand-h2--line-height: var(--text-brand-h2--line-height);
+  --text-brand-h2--letter-spacing: var(--text-brand-h2--letter-spacing);
+  --text-brand-h2--font-weight: var(--text-brand-h2--font-weight);
+  --text-brand-h3: var(--text-brand-h3);
+  --text-brand-h3--line-height: var(--text-brand-h3--line-height);
+  --text-brand-h3--letter-spacing: var(--text-brand-h3--letter-spacing);
+  --text-brand-h3--font-weight: var(--text-brand-h3--font-weight);
+  --text-brand-h4: var(--text-brand-h4);
+  --text-brand-h4--line-height: var(--text-brand-h4--line-height);
+  --text-brand-h4--letter-spacing: var(--text-brand-h4--letter-spacing);
+  --text-brand-h4--font-weight: var(--text-brand-h4--font-weight);
+  --text-brand-body: var(--text-brand-body);
+  --text-brand-body--line-height: var(--text-brand-body--line-height);
+  --text-brand-body--letter-spacing: var(--text-brand-body--letter-spacing);
+  --text-brand-body--font-weight: var(--text-brand-body--font-weight);
+  --text-brand-small: var(--text-brand-small);
+  --text-brand-small--line-height: var(--text-brand-small--line-height);
+  --text-brand-small--letter-spacing: var(--text-brand-small--letter-spacing);
+  --text-brand-small--font-weight: var(--text-brand-small--font-weight);
+  --text-brand-link: var(--text-brand-link);
+  --text-brand-link--line-height: var(--text-brand-link--line-height);
+  --text-brand-link--letter-spacing: var(--text-brand-link--letter-spacing);
+  --text-brand-link--font-weight: var(--text-brand-link--font-weight);
+  --text-brand-input: var(--text-brand-input);
+  --text-brand-input--line-height: var(--text-brand-input--line-height);
+  --text-brand-input--letter-spacing: var(--text-brand-input--letter-spacing);
+  --text-brand-input--font-weight: var(--text-brand-input--font-weight);
+  --text-brand-button: var(--text-brand-button);
+  --text-brand-button--line-height: var(--text-brand-button--line-height);
+  --text-brand-button--letter-spacing: var(--text-brand-button--letter-spacing);
+  --text-brand-button--font-weight: var(--text-brand-button--font-weight);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-brand-display);
 }
