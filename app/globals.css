@@ -1,68 +1,160 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-/*
- * Design tokens — keep this file in sync with docs/DESIGN.md.
- *
- * 1. Define raw tokens on :root as CSS variables.
- * 2. Bridge them into Tailwind v4 via @theme inline so the agent can use
- *    `bg-<token>`, `rounded-<token>`, `text-<token>` etc.
- *
- * The starter ships with neutral defaults — replace them with the tokens
- * extracted from your Figma file before implementing sections.
- */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  /* Replace these with your own tokens from docs/DESIGN.md */
-  --color-brand-primary: #0000ff;
-  --color-brand-text: #111111;
-  --color-brand-muted: #444444;
-  --color-brand-inverse: #ffffff;
-  --color-brand-surface: #ffffff;
-  --color-brand-surface-dark: #0a0a0a;
-  --color-brand-border: #e5e5e5;
-
-  --radius-brand-button: 12px;
-  --radius-brand-input: 12px;
-  --radius-brand-card: 16px;
-
-  --space-brand-control-x: 24px;
-  --space-brand-control-y: 12px;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  --color-brand-primary: var(--color-brand-primary);
-  --color-brand-text: var(--color-brand-text);
-  --color-brand-muted: var(--color-brand-muted);
-  --color-brand-inverse: var(--color-brand-inverse);
-  --color-brand-surface: var(--color-brand-surface);
-  --color-brand-surface-dark: var(--color-brand-surface-dark);
-  --color-brand-border: var(--color-brand-border);
-
-  --radius-brand-button: var(--radius-brand-button);
-  --radius-brand-input: var(--radius-brand-input);
-  --radius-brand-card: var(--radius-brand-card);
-
-  --spacing-brand-control-x: var(--space-brand-control-x);
-  --spacing-brand-control-y: var(--space-brand-control-y);
-
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-brand-muted: var(--brand-primary-muted);
+  --color-brand-elevated: var(--brand-background-elevated);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-button: var(--radius-button);
+  --radius-button-sm: var(--radius-button-sm);
+  --radius-card: var(--radius-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* UIFry design tokens — see docs/DESIGN.md */
+:root {
+  --brand-primary: #28a263;
+  --brand-primary-muted: #c0f497;
+  --brand-text: #f7f7f7;
+  --brand-text-secondary: color-mix(in srgb, #f7f7f7 80%, transparent);
+  --brand-background: #000000;
+  --brand-background-elevated: #111111;
+  --brand-border: #c0f497;
+  --brand-border-subtle: #1a1a1a;
+  --radius-button: 12px;
+  --radius-button-sm: 8px;
+  --radius-card: 16px;
+  --space-page-x: 80px;
+  --font-sans: var(--font-inter), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.dark {
+  --background: var(--brand-background);
+  --foreground: var(--brand-text);
+  --card: var(--brand-background-elevated);
+  --card-foreground: var(--brand-text);
+  --popover: var(--brand-background-elevated);
+  --popover-foreground: var(--brand-text);
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-background-elevated);
+  --secondary-foreground: var(--brand-text);
+  --muted: var(--brand-background-elevated);
+  --muted-foreground: var(--brand-text-secondary);
+  --accent: var(--brand-background-elevated);
+  --accent-foreground: var(--brand-text);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--brand-border-subtle);
+  --input: var(--brand-border-subtle);
+  --ring: var(--brand-primary-muted);
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-primary-muted);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.75rem;
+  --sidebar: var(--brand-background-elevated);
+  --sidebar-foreground: var(--brand-text);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brand-background-elevated);
+  --sidebar-accent-foreground: var(--brand-text);
+  --sidebar-border: var(--brand-border-subtle);
+  --sidebar-ring: var(--brand-primary-muted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-display {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .text-section-heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+  .px-page {
+    padding-inline: clamp(1.25rem, 5vw, var(--space-page-x));
+  }
+  .bg-glow-hero {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--brand-primary) 55%, transparent) 0%,
+      color-mix(in srgb, var(--brand-primary) 20%, transparent) 45%,
+      transparent 72%
+    );
+  }
+  .bg-glow-products {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--brand-primary) 50%, transparent) 0%,
+      color-mix(in srgb, var(--brand-primary-muted) 25%, transparent) 40%,
+      transparent 70%
+    );
+  }
+  .bg-glow-accent {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--brand-primary-muted) 40%, transparent) 0%,
+      color-mix(in srgb, var(--brand-primary) 15%, transparent) 50%,
+      transparent 75%
+    );
+  }
 }
