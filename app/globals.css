@@ -1,68 +1,96 @@
+@import "@porsche-design-system/components-react";
 @import "tailwindcss";
+@import "@porsche-design-system/components-react/tailwindcss";
 
-/*
- * Design tokens — keep this file in sync with docs/DESIGN.md.
- *
- * 1. Define raw tokens on :root as CSS variables.
- * 2. Bridge them into Tailwind v4 via @theme inline so the agent can use
- *    `bg-<token>`, `rounded-<token>`, `text-<token>` etc.
- *
- * The starter ships with neutral defaults — replace them with the tokens
- * extracted from your Figma file before implementing sections.
- */
+/* Design Tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colors */
+  --color-background: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efefec;
+  --color-foreground: #111111;
+  --color-muted-foreground: #60605c;
+  --color-border: #deded8;
+  --color-border-strong: #b8b8b0;
+  --color-primary: #111111;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #d5001c;
+  --color-accent-foreground: #ffffff;
+  --color-success: #0f7b3f;
+  --color-warning: #a96700;
+  --color-danger: #b00020;
+  --color-focus: #0066cc;
 
-  /* Replace these with your own tokens from docs/DESIGN.md */
-  --color-brand-primary: #0000ff;
-  --color-brand-text: #111111;
-  --color-brand-muted: #444444;
-  --color-brand-inverse: #ffffff;
-  --color-brand-surface: #ffffff;
-  --color-brand-surface-dark: #0a0a0a;
-  --color-brand-border: #e5e5e5;
+  /* Typography */
+  --font-sans: arial, helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
 
-  --radius-brand-button: 12px;
-  --radius-brand-input: 12px;
-  --radius-brand-card: 16px;
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 
-  --space-brand-control-x: 24px;
-  --space-brand-control-y: 12px;
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.04);
+  --shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.18);
+
+  /* Borders */
+  --border-width: 1px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-brand-primary: var(--color-brand-primary);
-  --color-brand-text: var(--color-brand-text);
-  --color-brand-muted: var(--color-brand-muted);
-  --color-brand-inverse: var(--color-brand-inverse);
-  --color-brand-surface: var(--color-brand-surface);
-  --color-brand-surface-dark: var(--color-brand-surface-dark);
-  --color-brand-border: var(--color-brand-border);
-
-  --radius-brand-button: var(--radius-brand-button);
-  --radius-brand-input: var(--radius-brand-input);
-  --radius-brand-card: var(--radius-brand-card);
-
-  --spacing-brand-control-x: var(--space-brand-control-x);
-  --spacing-brand-control-y: var(--space-brand-control-y);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:focus {
+  box-shadow: 0 0 0 2px var(--color-focus);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@theme {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-focus: var(--color-focus);
+}
+
+:not(:defined, [data-ssr]) {
+  visibility: hidden;
+}
+
+html {
+  color-scheme: light;
 }

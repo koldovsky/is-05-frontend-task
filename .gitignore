@@ -23,7 +23,6 @@
 # misc
 .DS_Store
 *.pem
-nul
 
 # debug
 npm-debug.log*
@@ -41,5 +40,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# cursor mcp config (may contain secrets — only the .example is committed)
-.cursor/mcp.json
+# ai agents
+#.agents
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
